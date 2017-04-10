@@ -1,0 +1,128 @@
+The purpose of this page is not to teach you Git usage (some previous knowledge is assumed) but to serve as a "checklist",
+or a reference, while performing common Git operations. The correct usage of Git is '''PARAMOUNT''', because it ensures good
+self-documentation of the project's development, and helps to avoid errors which are very hard to fix afterwards.
+There are plenty of Git manuals on the web, but what sets this one apart is:
+* Written as a "checklist" - clear sequences of actions in different common scenarios.
+* An accent is put on '''correct''' usage. Many online instructions go against "good practices" of Git usage.
+* Here we concentrate only on the "linear" development model. Meaning new branches are created only for development work, but just master is used in production. This is the correct model to work with, unless you '''really need''' several branches (''e.g.'' with separate features) in production.
+* The complete official reference is the '''Pro Git''' book. It is available for free [https://git-scm.com/book/en/v2 online], and can be bought as a hard copy. For the complete documentation please refer to the book.
+
+== Initial Configuration ==
+
+=== [[Git configuration - per installation|Per installation]] ===
+
+=== [[Git configuration - per project|Per project]] ===
+
+== Regular workflow ==
+
+=== Important commands to see the current status ===
+
+* "<code>git status</code>" : Shows the files that were modified since the last commit, and the files that are currently untracked by Git. Very useful to get the current status of things.
+* "<code>git log</code>" : Shows the history of the commits, their hash numbers '''(very useful)''', and their commit messages.
+** A one-line variation is: "<code>git log --oneline</code>"
+** If you have several branches, you might want to use: "<code>git log --graph --oneline --decorate --all</code>" for clearer view of the current state.
+
+=== I. Committing ===
+
+<u>'''IMPORTANT:'''</u> Before beginning to work on a specific issue, create a branch for it, and switch to it.
+These two actions can be achieved using a single command:
+<pre>git checkout -b <NEWJOB></pre>
+Where "<code><NEWJOB></code>" is the name of the new branch you're creating.
+
+<u>'''Please note:'''</u> Each commit should:
+* Not break the program! Even if making a series of commits, the program should be functional between them.
+* Be as specific as possible: only related issues should be added or fixed! Even if you notice an error in an unrelated place while working on a commit, do not fix it in the current commit, but rather do another commit to fix it later.
+
+On the new branch, do the following:
+<ol>
+  <li>Edit the files and make the desired changes to the code.</li>
+  <li>Perform "<code>git status</code>", "<code>git diff</code>" or "<code>git diff <FILE></code>", in order to see the changes from the master branch (in all files or in a specific one).</li>
+  <li>Stage the desired changes to a commit:
+  <ol style="list-style-type: lower-alpha;">
+    <li>"<code>git add -i</code>" or "<code>git add -i <FILE></code>". This will let you interactively select the wanted changes for committing.
+    <ol style="list-style-type: lower-roman;">
+      <li>Press "<code>5</code>" (patch) (followed by Enter) then the number(s) of file to look at (if there are several, each followed by Enter) and then press Enter.</li>
+      <li>Blocks of changed code will be presented to you. To include the whole block press "<code>y</code>", to skip the whole block press "<code>n</code>", to split it into smaller blocks (if, ''e.g.'', it is not continuous, and only one part is required) press "<code>s</code>", or, to manually edit the changes, press "<code>e</code>".</li>
+      <li>After finishing going over the file(s), press "<code>7</code>" (quit).</li>
+      <li>If you want to include a previously untracked file, just type "<code>a</code>" (or "<code>4</code>") in the prompt, and choose the number of the file.</li>
+    </ol>
+    <ul style="padding-left:2em">
+      <li>You can also add ALL the changes in a specific file (or add a new file) by: "<code>git add <FILE></code>"</li>
+      <li>"<code>git add -u</code>" will add all the changes in tracked files (new files will not be added!).</li>
+    </ul>
+    </li>
+  <li>Run "<code>git diff --cached</code>" to see only the changes that will be included in the next commit.</li>
+  </ol>
+  <ul style="padding-left:2em">
+    <li>In case there were mistakes in staging (running "<code>add</code>") you can always fix it by:</li>
+    <pre>git reset <FILE></pre> This will unstage the file, and you will need to add it (or parts of it) again. You can also run this command without "<code><FILE></code>", to unstage all changes.
+  </ul>
+  </li>
+  <li>Perform the commit:
+  <pre>git commit -s</pre> In the editor that will appear, write the commit title (no longer than ~50 characters!) then, '''if''' the title is not informative enough, make a one-line space, and underneath it write a more detailed description (each line no more than 70-80 chars). Save and quit.</li>
+  <li>Repeat stages 3-4 as many times as necessary, to create commits for all the changes you have introduced to the code.</li>
+</ol>
+
+=== II. Formatting patches and sending them for review ===
+
+Please send your patches for peer review before pushing them upstream! Even if you are the main developer on the project.
+This helps a lot with communication about new features, and improves code quality overall.
+
+The procedure is as follows:
+<ol>
+  <li>To format the patches from the commits use the command:
+  <pre>git format-patch master -o <desired output directory></pre>
+  <ul style="padding-left:2em">
+    <li>If this is the second (or any other number) iteration of patches after review use:
+    <pre>git format-patch master -o <desired output directory> -v<iteration number></pre>
+    </li>
+  </ul>
+  <p>This will format the patches (as differences from the "master" branch), and output them as '''.patch''' files into the specified output directory.</p>
+  <p>Other useful options for this command include:</p>
+  <ul>
+    <li>"<code>--cover-letter</code>" : will enable you to write a cover letter explaining the patches.</li>
+    <li>"<code>--subject-prefix=<Desired-Subject-Prefix></code>" : will replace the standard subject prefix.</li>
+  </ul>
+  </li>
+  <li>
+  Then, send the patches with the command:
+  <pre>git send-email --to "RECEPIENT <EMAIL>" --cc "RECEPIENT2 <EMAIL2>" --suppress-cc all <desired output directory>/*</pre>
+  </li>
+  <p>'''IMPORTANT:''' the above command will send ALL the files in "<code><desired output directory></code>". So please make sure that only the relevant files are in there!</p>
+</ol>
+
+=== III. Editing commits ===
+
+After peer review, or if you just found an error in a commit, editing the commits may be needed.
+
+==== [[Splitting commits]] ====
+
+==== [[Unifying ("squashing") commits]] ====
+
+==== [[Modifying previous commits]] ====
+
+==== [[Changing the commit message]] ====
+
+=== IV. Pushing changes upstream ===
+
+After your patches were peer-reviewed and approved, and no (more) changes are needed for the commits,
+you can push them to the upstream "master" branch on the remote server.
+
+'''PLEASE VERIFY AGAIN THAT ALL THE COMMITS ARE CORRECT AND FINAL BEFORE PUSHING UPSTREAM!'''
+
+<u>There are several ways to push changes:</u>
+
+&bull; The simplest one assumes that no one was changing the remote repository while you were working on your feature,
+and you did not modify your local "master" branch while working on the branch dedicated to your new feature.
+Basically, it means that '''you are the only one working on the project, and you make one change at a time''':
+
+==== [[Pushing to remote when you are the sole developer, and working on a single feature at a time|You are the only one working on the remote repository, and you KNOW it did not change while you were working on your feature]] ====
+
+&bull; If '''other people may have changed the remote repository, but you did not change the local "master" branch'''
+since starting to work on your separate branch, use the following method:
+
+==== [[Pushing to remote when you are working on a single feature at a time|Your LOCAL "master" branch didn't change since you started to work on your feature]] ====
+
+&bull; The longest method does not assume anything. '''IF IN ANY DOUBT, USE ONLY THE FOLLOWING METHOD:'''
+
+==== [[Pushing to remote, the general way|You are not sure of anything - the longest, but the most reliable way]] ====
