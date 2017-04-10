@@ -1,0 +1,44 @@
+Sometimes, modification of existing commits is required (''e.g.'' if errors are present in a commit).
+
+== To modify the LAST commit ==
+
+<ol>
+  <li>Edit the files as needed.</li>
+  <li>Stage the required changes as usual.</li>
+  <li>Fix the commit by:
+    <pre>git commit --amend</pre>
+    <ul>
+      <li>If you do not want to edit the commit message of the fixed commit, append the "<code>--no-edit</code>" option to the command above.</li>
+    </ul>
+</ol>
+
+== To modify any commit before the last ==
+
+<ol>
+  <li>
+    '''ONLY IF''' there are any unstaged changes, stash them before continuing:
+    <pre>git stash</pre>
+  </li>
+  <li>Do:
+    <pre>git rebase -i <commit hash>^</pre>
+    <ul>
+      <li>The "<code><commit hash></code>" can be the first few (5-8) signs from the full hash of the oldest commit that needs splitting. These hashes can be obtained by running "<code>git log</code>". Also, mind the "<code>^</code>" sign after the commit hash (it means "the parent" of that commit).</li>
+      <li>In the editor that opens, find the commits that you want to edit, and replace the word '''"pick"''' with '''"edit"''' in front of them. Save and quit.</li>
+    </ul>
+  </li>
+  <li>Edit the files as necessary.</li>
+  <li>Commit with:
+    <pre>git commit --all --amend</pre>
+    <ul>
+      <li>If you do not want to edit the commit message of the fixed commits, append the "<code>--no-edit</code>" option to the command above.</li>
+    </ul>
+  </li>
+  <li>
+    To continue and edit the next commit, or to return to the beginning, do:
+    <pre>git rebase --continue</pre>
+  </li>
+  <li>
+    '''IMPORTANT!!!''' Do not forget to "unstash" the changes '''IF''' you've "stashed" in the beginning:
+   <pre>git stash apply</pre>
+  </li>
+</ol>

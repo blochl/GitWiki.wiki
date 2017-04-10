@@ -1,0 +1,28 @@
+In case that you '''know''' that your local master branch is identical to the remote, pushing is very simple:
+
+<ol>
+  <li>
+    '''ONLY IF''' there are any unstaged changes, stash them before continuing:
+    <pre>git stash</pre>
+  </li>
+  <li>
+    Checkout the (local) master branch:
+    <pre>git checkout master</pre>
+  </li>
+  <li>
+    Merge it with your working branch:
+    <pre>git merge <NEWJOB></pre>
+  </li>
+  <li>
+    And push to the remote server:
+    <pre>git push origin master</pre>
+  </li>
+  <li>
+    '''IMPORTANT!!!''' Do not forget to "unstash" the changes '''IF''' you've "stashed" in the beginning:
+   <pre>git stash apply</pre>
+  </li>
+  <li>
+    If all was successful, you can now delete your working branch:
+    <pre>git branch -d <NEWJOB></pre>
+  </li>
+</ol>

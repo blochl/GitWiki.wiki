@@ -1,0 +1,58 @@
+This is the most general way to push commits in the linear development model.
+
+<ol>
+  <li>
+    '''ONLY IF''' there are any unstaged changes, stash them before continuing:
+    <pre>git stash</pre>
+  </li>
+  <li>
+    Checkout the (local) master branch:
+    <pre>git checkout master</pre>
+  </li>
+  <li>
+    Update it to the latest remote version:
+    <pre>git pull</pre>
+  </li>
+  <li>
+    Checkout the work branch you've created earlier:
+    <pre>git checkout <NEWJOB></pre>
+  </li>
+  <li>
+    Rebase the work branch on top of the newly updated master:
+    <pre>git rebase master</pre>
+    <p><u>If some of the files you've worked on changed remotely, conflicts may occur. If you are alerted of a conflict, do the following:</u></p>
+    <ol style="list-style-type: lower-alpha;">
+      <li>Check where the conflict occurs: under the title '''"Unmerged paths"''' in the output of the "<code>git status</code>" command.</li>
+      <li>Edit the conflicting files as needed (the conflicting parts will be marked with <code><<<<<<<</code>, <code>=======</code>, and <code>>>>>>>></code>).</li>
+      <li>Stage the edited conflicting files as usual (using "<code>git add -i</code>" or "<code>git add <FILE></code>").</li>
+      <li>
+        Continue rebasing, until finished, or until another conflict occurs:
+        <pre>git rebase --continue</pre>
+      </li>
+    </ol>
+    <ul style="padding-left:2em">
+      <li>If another conflict occurs, just repeat the last 4 steps.</li>
+      <li>
+        If you think that you have messed something up, and don't want to continue rebasing, you can run the following command to get back to the stage before the rebasing began:
+        <pre>git rebase --abort</pre>
+      </li>
+    </ul>
+  </li>
+  <li>
+    When the rebasing is finished, merge the working branch with master:
+    <pre>git checkout master
+git merge <NEWJOB></pre>
+  </li>
+  <li>
+    And push to the remote server:
+    <pre>git push origin master</pre>
+  </li>
+  <li>
+    '''IMPORTANT!!!''' Do not forget to "unstash" the changes '''IF''' you've "stashed" in the beginning:
+   <pre>git stash apply</pre>
+  </li>
+  <li>
+    If all was successful, you can now delete your working branch:
+    <pre>git branch -d <NEWJOB></pre>
+  </li>
+</ol>

@@ -1,0 +1,26 @@
+Sometimes, several commits need to be "squashed" into one. This is done in the following way:
+
+<ol>
+  <li>
+    '''ONLY IF''' there are any unstaged changes, stash them before continuing:
+    <pre>git stash</pre>
+  </li>
+  <li>
+    Do:
+    <pre>git rebase -i <commit hash>^</pre>
+    <ul>
+      <li>The "<code><commit hash></code>" can be the first few (5-8) signs from the full hash of the oldest commit that needs splitting. These hashes can be obtained by running "<code>git log</code>". Also, mind the "<code>^</code>" sign after the commit hash (it means "the parent" of that commit).</li>
+      <li>In the editor that opens, locate the commits that you want to unite after the oldest one (they must follow each other), and replace the word '''"pick"''' with '''"squash"''' in front of them. The oldest commit should stay with '''"pick"'''. Save and quit.</li>
+      <li>If you do not want to use the messages of some of the squashed commits, use the '''"fixup"''' option instead of '''"squash"''' for them.</li>
+    </ul>
+  </li>
+  <li>You will be presented with a text editor, where the messages of all the commits to be squashed will be shown, for you to edit, and to form the new (combined) commit message.</li>
+  <li>
+    To continue to the next set of commits to be squashed, or to return to the beginning, do:
+    <pre>git rebase --continue</pre>
+  </li>
+  <li>
+    '''IMPORTANT!!!''' Do not forget to "unstash" the changes '''IF''' you've "stashed" in the beginning:
+   <pre>git stash apply</pre>
+  </li>
+</ol>

@@ -1,0 +1,79 @@
+== Initializing repositories ==
+
+=== Clone existing repository ===
+
+To clone a repository into a local directory do:
+<pre>
+git clone <repo URL> [OPTIONAL_LOCAL_DESTINATION_DIRECTORY]
+</pre>
+
+This operation sometimes called "checkout" in other source control systems - do not get confused with the Git meaning of "checkout"!
+
+=== Create a new repository ===
+
+==== Create local ====
+
+In the required directory do:
+<pre>
+git init
+</pre>
+
+The above command will create a new empty repository. You can also use "<code>--bare</code>" option to create repository without a file tree
+(can be useful if this is a central repository that no one is actively working on but only pushes to and pulling from).
+
+==== Initialize remote, and define the remote origin ====
+
+<u>If using GitHub:</u>
+<pre>
+curl -u 'USER' https://api.github.com/user/repos -d '{"name":"REPOSITORY"}'
+git remote add origin https://github.com/USER/REPOSITORY.git
+</pre>
+* In the above commands, '''ONLY''' "<code>USER</code>" and "<code>REPOSITORY</code>" should be changed to the appropriate values (your username on GitHub and the desired name for the new repository). The "<code>user</code>" and "<code>repos</code>" parts should be kept as-is, and used literally.
+* The output of this command will print a lot of useful information on the newly created repository. It may be useful to keep.
+
+<u>If using GitLab:</u>
+<pre>
+git remote add origin $(curl -H "Content-Type:application/json" \
+https://gitlab.com/api/v3/projects?private_token=XXXXXXXXXXXXXXXXXXXX \
+-d "{ \"name\": \"PROJECT NAME\" }" |
+sed -n 's/^.*ssh_url_to_repo":"//p' | cut -d\" -f1)
+</pre>
+* Here only the private token ("<code>XXX...</code>") and "<code>PROJECT NAME</code>" need to be changed.
+* If you do not know your private token, you can find it on the GitLab site (under "Profile Settings" → "Account"). '''Please keep it private, as it will allow passwordless access to your account.'''
+
+== [OPTIONAL] Re-define remote origin ==
+
+If you had a typo while defining the remote origin, or just want to use a different remote origin, use the command below to remove the origin and start over:
+<pre>
+git remote rm origin
+</pre>
+
+To see the list of current remotes, use:
+<pre>
+git remote -v
+</pre>
+
+== [OPTIONAL] Setting user credentials per-project ==
+
+If you want that your new project will use different credentials than the ones that are configured globally
+to the '''~/.gitconfig''' file, you can add only the credentials that differ from global in the
+'''.git/config''' file, in the project's directory. (Create it if it does not exist.)
+
+For example, set different name and email locally by the following commands inside the new project's directory:
+<pre>
+git config user.name "MY NAME"
+git config user.email MYMAIL@OTHERDOMAIN
+</pre>
+
+* Obviously, you do not need to do that if the credentials are the same as in the global file.
+* Other settings can be written in the local '''.git/config''' as well, just as described [[Git-configuration---per-installation|here]] for the global file.
+
+== [OPTIONAL] Setting the subject prefix ==
+
+The subject prefix is the prefix to the subject line which is generated when sending a patch ''via'' email, by using "<code>git send-email</code>". This is the standard procedure for sending patches for review.
+
+* The default subject prefix is "<code>[PATCH]</code>". It should be left as-is if sending patches to mailing lists that deal only with one project (''e.g.'' the Linux kernel mailing list).
+* If sending to a list which deals with several projects, or to a developer that works on several projects, the prefix should be "<code>[PATCH <PROJECT NAME>]</code>". To configure the prefix, in the project directory run (example for the pyFAI project):
+<pre>
+git config format.subjectprefix "PATCH pyFAI"
+</pre>

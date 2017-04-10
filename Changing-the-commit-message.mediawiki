@@ -1,0 +1,31 @@
+== Change the message of the LAST commit ==
+
+Do:
+<pre>git commit --amend</pre>
+
+An editor will open where you will be able to change the message of the commit. Save the changes, and quit. 
+
+== Change the message of any commit before the last ==
+
+<ol>
+  <li>
+    '''ONLY IF''' there are any unstaged changes, stash them before continuing:
+    <pre>git stash</pre>
+  </li>
+  <li>Do:
+    <pre>git rebase -i <commit hash>^</pre>
+    <ul>
+      <li>The "<code><commit hash></code>" can be the first few (5-8) signs from the full hash of the oldest commit that needs splitting. These hashes can be obtained by running "<code>git log</code>". Also, mind the "<code>^</code>" sign after the commit hash (it means "the parent" of that commit).</li>
+      <li>In the editor that opens, locate the commits that you want to edit their messages, and replace the word '''"pick"''' with '''"reword"''' in front of them. Save and quit.</li>
+    </ul>
+  </li>
+  <li>You will be presented with a text editor, where the you will be able to edit the message of the oldest commit you chose to reword. Change the message, save, and quit.</li>
+  <li>
+    To continue to the next commit that requires rewording (if any) or to return to the beginning, do:
+    <pre>git rebase --continue</pre>
+  </li>
+  <li>
+    '''IMPORTANT!!!''' Do not forget to "unstash" the changes '''IF''' you've "stashed" in the beginning:
+   <pre>git stash apply</pre>
+  </li>
+</ol>

@@ -1,0 +1,63 @@
+If this is the first time you are using Git as a specific user, you should configure it with your details first.
+
+== Set user credentials ==
+
+<pre>
+git config --global user.name "MY NAME"
+git config --global user.email MYMAIL@DOMAIN
+</pre>
+* The global user credentials are saved in the '''~/.gitconfig''' file. You can open it and see the current status of the configuration.
+
+== Set email details ==
+
+To use the <code>git send-email</code> command (which allows sending patches to a mailing list for review) your email server
+and account details will need to be configured in the '''~/.gitconfig''' file.
+
+For example, if you want to use Gmail server, use the settings below (Replace the <code>from</code> and <code>smtpuser</code> fields with your own data):
+<pre>
+[sendemail]
+        from = MY NAME <MYMAIL@gmail.com>
+        smtpserver = smtp.gmail.com
+        smtpuser = MYUSERNAME@gmail.com
+        smtpencryption = tls
+        chainreplyto = false
+        smtpserverport = 587
+</pre>
+
+== Set editor ==
+
+Set your favorite text editor to be used with Git. For example, to use Vim, in the '''~/.gitconfig''' file add the following:
+<pre>
+[core]
+        editor = vim
+</pre>
+
+== Set SSH key ==
+
+<ol>
+  <li>
+    Generate SSH key pair:
+    <pre>ssh-keygen</pre>
+  </li>
+  <li>When prompted for path (name), type as desired. For example: "<code>~/.ssh/id_rsa_GitLab</code>"</li>
+  <li>When prompted for password, choose one.</li>
+  <li>
+    Get the '''public''' key:
+    <pre>cat <KEY NAME>.pub</pre>
+    <p>If the name chosen was as in the example above, this will look like:</p>
+    <pre>cat ~/.ssh/id_rsa_GitLab.pub</pre>
+  </li>
+  <li>Copy the '''entire''' text (one line) of the '''public''' key to the appropriate place on the remote. For example, on GitLab, put it in "Profile Settings" → "SSH Keys". On GitHub: "Edit profile" → "SSH and GPG keys"</li>
+  <li>
+    Tell the local SSH client to use this key with the needed Git server, by adding the following content to the (or creating an) '''~/.ssh/config''' file:
+    <pre>
+Host    <REMOTE HOST>
+    IdentityFile    <PRIVATE KEY FILE>
+    IdentitiesOnly  yes
+</pre>
+  <p>For example, if using GitLab, and key file name as in the example above, it will be:</p>
+  <pre>Host    gitlab.com
+    IdentityFile    ~/.ssh/id_rsa_GitLab
+    IdentitiesOnly  yes</pre>
+  </li>
+</ol>
