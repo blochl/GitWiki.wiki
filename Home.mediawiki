@@ -5,7 +5,8 @@ There are plenty of Git manuals on the web, but what sets this one apart is:
 * Written as a "checklist" - clear sequences of actions in different common scenarios.
 * An accent is put on '''correct''' usage. Many online instructions go against "good practices" of Git usage.
 * Here we concentrate only on the "linear" development model. Meaning new branches are created only for development work, but just master is used in production. This is the correct model to work with, unless you '''really need''' several branches (''e.g.'' with separate features) in production.
-* The complete official reference is the '''Pro Git''' book. It is available for free [https://git-scm.com/book/en/v2 online], and can be bought as a hard copy. For the complete documentation please refer to the book.
+
+The complete official reference is the '''Pro Git''' book. It is available for free [https://git-scm.com/book/en/v2 online], and can be bought as a hard copy. For the complete documentation please refer to the book.
 
 == Initial Configuration ==
 
