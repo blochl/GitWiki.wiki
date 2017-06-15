@@ -18,10 +18,16 @@ The complete official reference is the '''Pro Git''' book. It is available for f
 
 === Important commands to see the current status ===
 
-* "<code>git status</code>" : Shows the files that were modified since the last commit, and the files that are currently untracked by Git. Very useful to get the current status of things.
-* "<code>git log</code>" : Shows the history of the commits, their hash numbers '''(very useful)''', and their commit messages.
-** A one-line variation is: "<code>git log --oneline</code>"
-** If you have several branches, you might want to use: "<code>git log --graph --oneline --decorate --all</code>" for clearer view of the current state.
+<ul>
+  <li>"<code>git status</code>" : Shows the files that were modified since the last commit, and the files that are currently untracked by Git. Very useful to get the current status of things.</li>
+  <li>"<code>git log</code>" : Shows the history of the commits, their hash numbers '''(very useful)''', and their commit messages.</li>
+  <ul>
+    <li>A one-line variation is: "<code>git log --oneline</code>"</li>
+    <li>If you have several branches, you might want to use:
+      <pre>git log --graph --oneline --decorate --all</pre>
+      for a clearer view of the current state.</li>
+  </ul>
+</ul>
 
 === I. Committing ===
 
