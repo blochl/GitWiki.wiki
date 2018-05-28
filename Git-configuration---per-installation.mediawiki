@@ -1,6 +1,6 @@
 If this is the first time you are using Git as a specific user, you should configure it with your details first.
 
-== Set user credentials ==
+== Set the user credentials ==
 
 <pre>
 git config --global user.name "MY NAME"
@@ -8,7 +8,7 @@ git config --global user.email MYMAIL@DOMAIN
 </pre>
 * The global user credentials are saved in the '''~/.gitconfig''' file. You can open it and see the current status of the configuration.
 
-== Set email details ==
+== Set the email details ==
 
 To use the <code>git send-email</code> command (which allows sending patches to a mailing list for review) your email server
 and account details will need to be configured in the '''~/.gitconfig''' file.
@@ -24,7 +24,7 @@ For example, if you want to use Gmail server, use the settings below (Replace th
         smtpserverport = 587
 </pre>
 
-== Set editor ==
+== Set the editor ==
 
 Set your favorite text editor to be used with Git. For example, to use Vim, in the '''~/.gitconfig''' file add the following:
 <pre>
@@ -32,7 +32,7 @@ Set your favorite text editor to be used with Git. For example, to use Vim, in t
         editor = vim
 </pre>
 
-== Set SSH key ==
+== Set the SSH key ==
 
 <ol>
   <li>

@@ -1,6 +1,6 @@
 == Initializing repositories ==
 
-=== Clone existing repository ===
+=== Clone an existing repository ===
 
 To clone a repository into a local directory do:
 <pre>
