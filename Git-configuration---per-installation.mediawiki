@@ -50,11 +50,9 @@ Set your favorite text editor to be used with Git. For example, to use Vim, in t
   <li>Copy the '''entire''' text (one line) of the '''public''' key to the appropriate place on the remote. For example, on GitLab, put it in "Profile Settings" → "SSH Keys". On GitHub: "Edit profile" → "SSH and GPG keys"</li>
   <li>
     Tell the local SSH client to use this key with the needed Git server, by adding the following content to the (or creating an) '''~/.ssh/config''' file:
-    <pre>
-Host    <REMOTE HOST>
+    <pre>Host    <REMOTE HOST>
     IdentityFile    <PRIVATE KEY FILE>
-    IdentitiesOnly  yes
-</pre>
+    IdentitiesOnly  yes</pre>
   <p>For example, if using GitLab, and key file name as in the example above, it will be:</p>
   <pre>Host    gitlab.com
     IdentityFile    ~/.ssh/id_rsa_GitLab
