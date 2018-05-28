@@ -13,7 +13,16 @@ git config --global user.email MYMAIL@DOMAIN
 To use the <code>git send-email</code> command (which allows sending patches to a mailing list for review) your email server
 and account details will need to be configured in the '''~/.gitconfig''' file.
 
-For example, if you want to use Gmail server, use the settings below (Replace the <code>from</code> and <code>smtpuser</code> fields with your own data):
+For example, if you want to use the Gmail server, use the commands below (Replace the <code>MY NAME</code>, <code>MYMAIL</code>, and <code>MYUSERNAME</code> values with your own data):
+<pre>
+git config --global sendemail.from "MY NAME <MYMAIL@gmail.com>"
+git config --global sendemail.smtpserver smtp.gmail.com
+git config --global sendemail.smtpuser MYUSERNAME@gmail.com
+git config --global sendemail.smtpencryption tls
+git config --global sendemail.chainreplyto false
+git config --global sendemail.smtpserverport 587
+</pre>
+After this, the <code>sendemail</code> section in your '''~/.gitconfig''' file should look like this:
 <pre>
 [sendemail]
         from = MY NAME <MYMAIL@gmail.com>
@@ -23,14 +32,20 @@ For example, if you want to use Gmail server, use the settings below (Replace th
         chainreplyto = false
         smtpserverport = 587
 </pre>
+* These settings can also be edited manually, directly in the '''~/.gitconfig''' file.
 
 == Set the editor ==
 
-Set your favorite text editor to be used with Git. For example, to use Vim, in the '''~/.gitconfig''' file add the following:
+Set your favorite text editor to be used with Git. For example, to use Vim, do the following:
+<pre>
+git config --global core.editor vim
+</pre>
+As a result, in the '''~/.gitconfig''' file the <code>core</code> section will look like this:
 <pre>
 [core]
         editor = vim
 </pre>
+* This setting can also be edited manually, directly in the '''~/.gitconfig''' file.
 
 == Set the SSH key ==
 
