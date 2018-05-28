@@ -39,7 +39,7 @@ https://gitlab.com/api/v3/projects?private_token=XXXXXXXXXXXXXXXXXXXX \
 sed -n 's/^.*ssh_url_to_repo":"//p' | cut -d\" -f1)
 </pre>
 * Here only the private token ("<code>XXX...</code>") and "<code>PROJECT NAME</code>" need to be changed.
-* If you do not know your private token, you can find it on the GitLab site (under "Profile Settings" → "Account"). '''Please keep it private, as it will allow passwordless access to your account.'''
+* If you do not have your private token, you can generate it on the GitLab site (under "Settings" → "Access Tokens"). '''Please keep it private, as it will allow passwordless access to your account.'''
 
 == [OPTIONAL] Re-define remote origin ==
 
