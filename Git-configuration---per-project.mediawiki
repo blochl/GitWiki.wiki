@@ -25,22 +25,22 @@ The above command will create a new empty repository. You can also use "<code>--
 
 <u>If using GitHub:</u>
 <pre>
-git remote add origin $(curl -u 'USER' \
+git remote add origin $(curl -H "Authorization: token XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" \
 https://api.github.com/user/repos -d '{"name":"REPOSITORY"}' |
-sed -n 's/^.*clone_url": //p' | cut -d\" -f2)
+sed -n 's/^.*"clone_url":[[:space:]]*"\([^"]*\).*/\1/p')
 </pre>
-* In the above commands, '''ONLY''' "<code>USER</code>" and "<code>REPOSITORY</code>" should be changed to the appropriate values (your username on GitHub and the desired name for the new repository). The "<code>user</code>" and "<code>repos</code>" parts should be kept as-is, and used literally.
-* The output of this command will print a lot of useful information on the newly created repository. It may be useful to keep.
+* In the above commands, '''ONLY''' the private token ("<code>XXX...</code>") and "<code>REPOSITORY</code>" should be changed to the appropriate values (your private token for GitHub and the desired name for the new repository). The "<code>user</code>" and "<code>repos</code>" parts should be kept as-is, and used literally.
+* If you do not have your private token, you can generate it on the GitHub website (under "Settings" → "Developer settings" → "Personal access tokens", make sure that you mark "repo" in the "Select scopes" section). '''Please keep it private, as it will allow passwordless access to your account.'''
 
 <u>If using GitLab:</u>
 <pre>
 git remote add origin $(curl -H "Content-Type:application/json" \
-https://gitlab.com/api/v3/projects?private_token=XXXXXXXXXXXXXXXXXXXX \
--d "{ \"name\": \"PROJECT NAME\" }" |
-sed -n 's/^.*ssh_url_to_repo":"//p' | cut -d\" -f1)
+https://gitlab.com/api/v4/projects?private_token=XXXXXXXXXXXXXXXXXXXX \
+-d '{"name":"PROJECT NAME","merge_method":"ff"}' |
+sed -n 's/^.*"ssh_url_to_repo":[[:space:]]*"\([^"]*\).*/\1/p')
 </pre>
 * Here only the private token ("<code>XXX...</code>") and "<code>PROJECT NAME</code>" need to be changed.
-* If you do not have your private token, you can generate it on the GitLab site (under "Settings" → "Access Tokens"). '''Please keep it private, as it will allow passwordless access to your account.'''
+* If you do not have your private token, you can generate it on the GitLab site (under "Settings" → "Access Tokens", make sure you mark "api" in the "Scopes" section). '''Please keep it private, as it will allow passwordless access to your account.'''
 
 == [OPTIONAL] Re-define remote origin ==
 
